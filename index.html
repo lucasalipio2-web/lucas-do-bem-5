@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e19">
+  <title>Lucas do Bem 5</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #080e19; color: white; font-family: Arial, sans-serif; }
+    header { background: #111d30; padding: 22px; text-align: center; border-bottom: 2px solid #1685ff; }
+    header h1 { color: #48a5ff; margin: 0; font-size: 27px; }
+    header p { color: #a8bdd8; }
+    main { max-width: 850px; margin: auto; padding: 20px; }
+    h2 { color: #48a5ff; }
+    .card { background: #142238; border: 1px solid #263d5b; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+    .card h3 { color: #62b4ff; }
+    button { background: #147bea; color: white; border: none; padding: 14px; border-radius: 9px; width: 100%; margin-top: 10px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #0863c5; }
+    button:focus-visible { outline: 3px solid #a9d4ff; outline-offset: 2px; }
+    .voltar { background: #293c55; margin-bottom: 20px; }
+    .resultado { background: #101d30; border: 1px solid #263d5b; border-radius: 10px; padding: 15px; margin-top: 15px; overflow-wrap: anywhere; line-height: 1.7; }
+    .tela { display: none; }
+    .tela.ativa { display: block; }
+    .item { display: flex; align-items: center; gap: 12px; background: #142238; border-radius: 9px; padding: 14px; margin: 10px 0; cursor: pointer; }
+    .item input { width: 20px; height: 20px; accent-color: #1685ff; flex: 0 0 auto; }
+    footer { text-align: center; padding: 25px; color: #8295ad; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛡️ Lucas do Bem 5</h1>
+    <p>PAINEL DE SEGURANÇA DIGITAL</p>
+  </header>
+  <main>
+    <section id="inicio" class="tela ativa" aria-labelledby="inicio-titulo">
+      <h2 id="inicio-titulo">Central de Controle</h2>
+      <p>Bem-vindo ao seu sistema de segurança digital.</p>
+      <div class="card"><h3>💻 Sistema</h3><p>Consulte informações do dispositivo e navegador.</p><button type="button" onclick="abrir('sistema')">ACESSAR SISTEMA</button></div>
+      <div class="card"><h3>🛠️ Ferramentas</h3><p>Consulte os recursos disponíveis no ambiente web.</p><button type="button" onclick="abrir('ferramentas')">VERIFICAR FERRAMENTAS</button></div>
+      <div class="card"><h3>🔐 Segurança</h3><p>Faça seu checklist de proteção digital.</p><button type="button" onclick="abrir('seguranca')">ABRIR SEGURANÇA</button></div>
+      <div class="card"><h3>📄 Relatórios</h3><p>Gere um relatório das verificações realizadas.</p><button type="button" onclick="abrir('relatorio')">ABRIR RELATÓRIOS</button></div>
+    </section>
+
+    <section id="sistema" class="tela" aria-labelledby="sistema-titulo">
+      <button type="button" class="voltar" onclick="abrir('inicio')">← VOLTAR AO MENU</button>
+      <h2 id="sistema-titulo">💻 Informações do Sistema</h2>
+      <div class="resultado" id="dadosSistema">Carregando informações...</div>
+      <button type="button" onclick="consultarSistema()">ATUALIZAR INFORMAÇÕES</button>
+    </section>
+
+    <section id="ferramentas" class="tela" aria-labelledby="ferramentas-titulo">
+      <button type="button" class="voltar" onclick="abrir('inicio')">← VOLTAR AO MENU</button>
+      <h2 id="ferramentas-titulo">🛠️ Verificação de Ferramentas</h2>
+      <div class="resultado" id="dadosFerramentas">Aguardando verificação...</div>
+      <button type="button" onclick="verificarFerramentas()">VERIFICAR AMBIENTE WEB</button>
+      <p style="color:#a8bdd8;font-size:13px">Observação: o navegador não consegue executar comandos do Termux. Para verificar Python, Nmap e Ping do Android, será necessária uma conexão com um servidor Python.</p>
+    </section>
+
+    <section id="seguranca" class="tela" aria-labelledby="seguranca-titulo">
+      <button type="button" class="voltar" onclick="abrir('inicio')">← VOLTAR AO MENU</button>
+      <h2 id="seguranca-titulo">🔐 Checklist de Segurança</h2>
+      <p>Marque os itens que você já realizou:</p>
+      <div id="listaSeguranca">
+        <label class="item"><input type="checkbox" value="Atualizar aplicativos">Atualizei meus aplicativos.</label>
+        <label class="item"><input type="checkbox" value="Senhas fortes">Utilizo senhas fortes.</label>
+        <label class="item"><input type="checkbox" value="Autenticação em duas etapas">Ativei autenticação em duas etapas.</label>
+        <label class="item"><input type="checkbox" value="Backup">Tenho backup dos meus arquivos.</label>
+        <label class="item"><input type="checkbox" value="Links seguros">Evito links suspeitos.</label>
+      </div>
+      <div class="resultado" id="progresso" aria-live="polite">0 de 5 itens concluídos.</div>
+      <button type="button" onclick="atualizarChecklist()">ATUALIZAR PROGRESSO</button>
+    </section>
+
+    <section id="relatorio" class="tela" aria-labelledby="relatorio-titulo">
+      <button type="button" class="voltar" onclick="abrir('inicio')">← VOLTAR AO MENU</button>
+      <h2 id="relatorio-titulo">📄 Gerar Relatório</h2>
+      <p>Gere um documento com as informações e o checklist atual.</p>
+      <div class="resultado" id="previa">Nenhum relatório gerado ainda.</div>
+      <button type="button" onclick="gerarRelatorio()">GERAR E BAIXAR RELATÓRIO</button>
+    </section>
+  </main>
+  <footer>Lucas do Bem 5<br>Projeto de aprendizado em segurança digital.</footer>
+
+  <script>
+    function abrir(nome) {
+      document.querySelectorAll('.tela').forEach(tela => tela.classList.remove('ativa'));
+      document.getElementById(nome).classList.add('ativa');
+      if (nome === 'sistema') consultarSistema();
+      if (nome === 'seguranca') atualizarChecklist();
+      window.scrollTo(0, 0);
+    }
+    function consultarSistema() {
+      const dados = `Lucas do Bem 5
+
+Navegador: ${navigator.userAgent}
+Plataforma informada: ${navigator.platform || 'Não disponível'}
+Idioma: ${navigator.language}
+Resolução: ${screen.width} x ${screen.height}
+Conexão: ${navigator.onLine ? 'Navegador indica conexão' : 'Sem conexão'}
+Data: ${new Date().toLocaleString('pt-BR')}
+
+Estas são informações do navegador,
+não uma auditoria completa do Android.`;
+      document.getElementById('dadosSistema').textContent = dados;
+    }
+    function verificarFerramentas() {
+      const resultado = `VERIFICAÇÃO DO AMBIENTE WEB
+
+JavaScript: Disponível
+Navegador: ${navigator.userAgent}
+Conexão indicada pelo navegador:
+${navigator.onLine ? 'Conectado' : 'Desconectado'}
+Python no Termux: Não verificado pelo navegador.
+Nmap no Termux: Não verificado pelo navegador.
+Ping no Termux: Não verificado pelo navegador.
+Data: ${new Date().toLocaleString('pt-BR')}`;
+      document.getElementById('dadosFerramentas').textContent = resultado;
+    }
+    function atualizarChecklist() {
+      const caixas = document.querySelectorAll('#listaSeguranca input[type="checkbox"]');
+      let total = 0;
+      caixas.forEach(caixa => { if (caixa.checked) total++; });
+      document.getElementById('progresso').textContent = total + ' de ' + caixas.length + ' itens concluídos.';
+    }
+    function gerarRelatorio() {
+      const caixas = document.querySelectorAll('#listaSeguranca input[type="checkbox"]');
+      const concluidos = [];
+      caixas.forEach(caixa => { if (caixa.checked) concluidos.push(caixa.value); });
+      const texto = `================================
+Lucas do Bem 5
+RELATORIO DE SEGURANCA
+================================
+
+Data: ${new Date().toLocaleString('pt-BR')}
+
+PLATAFORMA:
+${navigator.platform || 'Não disponível'}
+
+NAVEGADOR:
+${navigator.userAgent}
+
+CHECKLIST DE SEGURANCA:
+
+${concluidos.length ? concluidos.map(item => '[OK] ' + item).join('\n') : 'Nenhum item marcado.'}
+
+TOTAL CONCLUIDO:
+${concluidos.length} de ${caixas.length}
+
+Este relatório registra informações do navegador
+e respostas do checklist. Não representa uma
+auditoria técnica completa do dispositivo.`;
+      document.getElementById('previa').textContent = 'Relatório preparado com ' + concluidos.length + ' itens concluídos.';
+      const arquivo = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(arquivo);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'relatorio_lucas.txt';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    document.querySelectorAll('#listaSeguranca input[type="checkbox"]').forEach(caixa => caixa.addEventListener('change', atualizarChecklist));
+  </script>
+</body>
+</html>
